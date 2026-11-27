@@ -1,0 +1,18 @@
+﻿# Python cache
+__pycache__/
+*.pyc
+
+# Experimental model checkpoints
+*.keras
+!RoadSentinel_best_model.keras
+
+# Dataset and temporary files
+data/
+dataset/
+.kaggle/
+.ipynb_checkpoints/
+
+# Local environment
+.venv/
+venv/
+.env
