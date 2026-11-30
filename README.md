@@ -1,26 +1,59 @@
 # 🚗 RoadSentinel
-### AI-Powered Driver Distraction Detection System
+### AI-Powered Driver Safety and Monitoring System
 
-RoadSentinel is a deep learning-based driver monitoring project designed to detect distracted driving behaviours using computer vision and a front-facing camera.
+## Overview
 
-The system uses an EfficientNetB0 image classification model to identify 10 individual driver behaviours and maps them into **3 broader driver-status categories: SAFE, MILDLY DISTRACTED and DISTRACTED** for easier monitoring and alert generation.
+RoadSentinel is an AI-powered driver safety monitoring system designed to improve road safety by identifying potential driver inattention and fatigue using computer vision and deep learning.
 
----
+The project aims to monitor driver behaviour through a front-facing camera and detect two major risk factors:
 
-## 📌 Project Overview
+1. **Driver Distraction Detection** – Identifying distracting activities and classifying driver behaviour.
+2. **Driver Fatigue Detection** – Identifying signs of fatigue and drowsiness that may affect driving alertness.
 
-RoadSentinel aims to support safer driving by identifying behaviours that may indicate driver distraction.
+RoadSentinel is being developed as a modular driver-monitoring system, with distraction detection currently implemented and fatigue detection under development.
 
-The system:
-- Captures driver images through a front-facing camera.
-- Analyses driver behaviour using a trained deep learning model.
-- Classifies behaviour into 10 original categories.
-- Maps predictions into 3 broader driver-status categories.
-- Displays the detected status through on-screen alerts.
+## System Architecture
 
-## 🧠 Model Architecture
+RoadSentinel is designed around two primary detection modules:
 
-The project uses **EfficientNetB0**, a convolutional neural network architecture, for driver behaviour classification.
+### 1. Driver Distraction Detection
+
+This module uses a trained EfficientNetB0 deep learning model to classify driver behaviour into 10 original categories.
+
+The predictions are subsequently mapped into three broader driver-status categories:
+
+| Driver Status | Behaviour Classes |
+|---|---|
+| SAFE | c0 – Safe driving |
+| MILDLY DISTRACTED | c5 – Operating radio; c9 – Talking to passenger |
+| DISTRACTED | c1, c2, c3, c4, c6, c7, c8 |
+
+**Current implementation:**
+- Trained EfficientNetB0 model.
+- 224 × 224 input resolution.
+- 10-class behaviour classification.
+- Three-level driver-status mapping.
+- Live webcam inference.
+- On-screen status alerts.
+
+### 2. Driver Fatigue Detection
+
+Fatigue detection is a major component of the overall RoadSentinel project.
+
+This module is intended to identify signs of driver fatigue and drowsiness through visual analysis of the driver.
+
+**Planned capabilities:**
+- Eye-state monitoring.
+- Detection of prolonged eye closure.
+- Identification of drowsiness-related facial cues.
+- Fatigue status classification.
+- Integration with the overall driver-monitoring system.
+
+**Development status:** Under development. The fatigue detection model has not yet been trained or validated.
+
+## Model Architecture – Distraction Detection
+
+The currently trained distraction detection model uses EfficientNetB0.
 
 | Component | Configuration |
 |---|---|
@@ -29,14 +62,16 @@ The project uses **EfficientNetB0**, a convolutional neural network architecture
 | Feature Extraction | Global Average Pooling |
 | Classification Head | Dropout and Dense layers |
 | Original Output Classes | 10 |
-| Driver Status Categories | 3 |
+| Broader Driver Statuses | 3 |
 | Saved Model | `RoadSentinel_best_model.keras` |
 
-### Original 10-Class Behaviour Classification
+## Dataset
 
-The trained model predicts one of the following behaviours:
+The distraction detection module uses the **State Farm Distracted Driver Detection** dataset from Kaggle.
 
-| Class | Driver Behaviour |
+The dataset contains 22,424 labelled training images across 10 driver behaviour categories and 26 drivers.
+
+| Class | Behaviour |
 |---|---|
 | c0 | Safe driving |
 | c1 | Texting right |
@@ -49,33 +84,11 @@ The trained model predicts one of the following behaviours:
 | c8 | Hair and makeup |
 | c9 | Talking to passenger |
 
-## 🚦 Three-Level Driver Status Classification
+Dataset: [State Farm Distracted Driver Detection – Kaggle](https://www.kaggle.com/competitions/state-farm-distracted-driver-detection)
 
-For easier interpretation and monitoring, the 10 original predictions are grouped into three broader categories.
+## Model Evaluation – Distraction Detection
 
-| Driver Status | Mapped Behaviour Classes |
-|---|---|
-| 🟢 SAFE | c0 – Safe driving |
-| 🟡 MILDLY DISTRACTED | c5 – Operating radio; c9 – Talking to passenger |
-| 🔴 DISTRACTED | c1, c2, c3, c4, c6, c7, c8 |
-
-**Important:** The model internally predicts 10 classes. The three driver-status categories are produced by mapping those predictions into broader monitoring statuses.
-
-## 📂 Dataset
-
-RoadSentinel uses the **State Farm Distracted Driver Detection** dataset from Kaggle.
-
-Dataset characteristics:
-- 22,424 labelled training images.
-- 10 driver behaviour categories.
-- 26 different drivers.
-- Images used for supervised image classification.
-
-Dataset source: [State Farm Distracted Driver Detection – Kaggle](https://www.kaggle.com/competitions/state-farm-distracted-driver-detection)
-
-## 📊 Model Evaluation
-
-The saved model was evaluated on a newly constructed evaluation split.
+The saved distraction detection model was evaluated on a newly constructed evaluation split.
 
 | Metric | Result |
 |---|---:|
@@ -84,23 +97,24 @@ The saved model was evaluated on a newly constructed evaluation split.
 | Total Evaluated Images | 4,978 |
 | Evaluation Loss | 0.1410 |
 
-The evaluation results represent performance on the newly constructed split. The original training split could not be verified against this evaluation split, so complete driver independence cannot be confirmed.
+The original training split could not be verified against this evaluation split. Therefore, complete driver independence cannot be confirmed.
 
-## 📷 Live Camera Detection
+These metrics apply only to the distraction detection module, not the overall RoadSentinel system or fatigue detection.
 
-RoadSentinel includes a live camera inference script that uses a webcam to demonstrate driver behaviour detection.
+## Live Camera Detection
 
-The live camera module:
-- Opens a webcam feed.
-- Processes captured frames using the trained model.
-- Predicts driver behaviour.
-- Maps predictions into one of the three driver-status categories.
-- Displays the predicted behaviour and confidence.
-- Provides on-screen status alerts.
+The current live camera implementation demonstrates distraction detection using a webcam.
 
-The current implementation demonstrates software-based monitoring and on-screen alerts.
+Features include:
+- Webcam-based image capture.
+- Real-time driver behaviour inference.
+- Prediction of one of 10 behaviour classes.
+- Mapping into three broader driver-status categories.
+- On-screen distraction alerts.
 
-## 🗂️ Repository Structure
+Fatigue detection is not yet integrated into the live camera implementation.
+
+## Repository Structure
 
 ```text
 RoadSentinel/
@@ -120,19 +134,18 @@ RoadSentinel/
 └── README.md
 ```
 
-## ⚙️ Technology Stack
+## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| Python | Main programming language |
-| TensorFlow | Deep learning framework |
-| Keras | Model development and inference |
-| EfficientNetB0 | Image classification architecture |
-| NumPy | Numerical operations |
-| OpenCV | Image processing and webcam capture |
-| Computer Vision | Driver behaviour analysis |
+- Python
+- TensorFlow
+- Keras
+- EfficientNetB0
+- NumPy
+- OpenCV
+- Deep Learning
+- Computer Vision
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone the repository
 
@@ -147,13 +160,13 @@ cd RoadSentinel
 pip install tensorflow numpy opencv-python
 ```
 
-### 3. Run image-based prediction
+### 3. Run image-based distraction prediction
 
 ```bash
 python predict.py
 ```
 
-### 4. Run live camera detection
+### 4. Run live distraction detection
 
 ```bash
 python live_camera.py
@@ -161,29 +174,27 @@ python live_camera.py
 
 A working webcam is required for live camera detection.
 
-## ⚠️ Limitations
+## Future Scope
 
-- The current model focuses on driver distraction classification.
-- Live detection requires a working camera.
-- The three driver-status categories are based on mapped model predictions.
-- Alerts are currently displayed on screen.
-- Physical buzzer and IoT hardware integration are not implemented.
-- The model has not been certified or validated for real-world vehicle safety deployment.
-
-## 🔮 Future Scope
-
+- Development and training of the fatigue detection model.
+- Integration of distraction and fatigue detection into a unified monitoring pipeline.
+- Improved real-time monitoring and alert generation.
 - Integration with physical buzzer-based alert systems.
 - IoT-based vehicle monitoring.
-- Improved real-time inference performance.
-- Further testing across diverse drivers, lighting conditions and camera positions.
-- Expansion towards additional driver-safety monitoring capabilities.
+- Testing across different drivers, lighting conditions and camera positions.
 
-## 👥 Project
+## Project Status
 
-**RoadSentinel** is an academic project focused on applying deep learning and computer vision to driver distraction detection.
+| Component | Status |
+|---|---|
+| Distraction Detection Model | Trained |
+| Three-Level Status Classification | Implemented |
+| Image-Based Prediction | Implemented |
+| Live Webcam Detection | Implemented |
+| Fatigue Detection Model | Under development |
+| Combined Distraction and Fatigue Monitoring | Planned |
+| Physical Alert / IoT Integration | Planned |
 
-**GitHub Repository:** [SiyaSanjitDessai/RoadSentinel](https://github.com/SiyaSanjitDessai/RoadSentinel)
-
-## 📄 Disclaimer
+## Disclaimer
 
 RoadSentinel is an academic and research prototype. It is not a certified vehicle safety system and should not be used as a substitute for responsible driving or certified driver-assistance technology.
